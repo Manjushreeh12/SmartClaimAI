@@ -1,0 +1,46 @@
+{
+  "POL-VEH-1042": {
+    "policy_id": "POL-VEH-1042",
+    "holder_name": "Aarav Sharma",
+    "claim_category": "Vehicle Insurance",
+    "plan_name": "Comprehensive Motor Protect (KA-01-MN-4821)",
+    "status": "Active",
+    "valid_from": "2026-01-01",
+    "valid_to": "2026-12-31",
+    "coverage_limit": 100000,
+    "deductible": 2000
+  },
+  "POL-VEH-2088": {
+    "policy_id": "POL-VEH-2088",
+    "holder_name": "Priya Nair",
+    "claim_category": "Vehicle Insurance",
+    "plan_name": "Standard Motor Cover (MH-12-AB-1904)",
+    "status": "Active",
+    "valid_from": "2026-03-01",
+    "valid_to": "2027-02-28",
+    "coverage_limit": 50000,
+    "deductible": 1500
+  },
+  "POL-HLT-3190": {
+    "policy_id": "POL-HLT-3190",
+    "holder_name": "Rohan Verma",
+    "claim_category": "Health Insurance",
+    "plan_name": "Family Floater Mediclaim",
+    "status": "Active",
+    "valid_from": "2026-02-01",
+    "valid_to": "2027-01-31",
+    "coverage_limit": 75000,
+    "deductible": 5000
+  },
+  "POL-VEH-9999": {
+    "policy_id": "POL-VEH-9999",
+    "holder_name": "Meera Iyer",
+    "claim_category": "Vehicle Insurance",
+    "plan_name": "Comprehensive Motor Protect (TN-09-XY-7712)",
+    "status": "Expired",
+    "valid_from": "2025-01-01",
+    "valid_to": "2025-12-31",
+    "coverage_limit": 100000,
+    "deductible": 2000
+  }
+}

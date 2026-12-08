@@ -1,0 +1,5 @@
+policy_id,claim_category,coverage_limit,claim_text
+POL-VEH-1042,Vehicle Insurance,100000,"My car met with an accident on 28 November 2026. The front bumper and headlights are damaged. The estimated repair cost is Rs. 45000. I have photographs of the accident and the repair invoice attached."
+POL-VEH-2088,Vehicle Insurance,50000,"My car got damaged recently and needs repairs. Please process my insurance claim as soon as possible."
+POL-HLT-3190,Health Insurance,75000,"I was hospitalized on 15 November 2026 for emergency appendicitis surgery. The estimated hospital bill is Rs. 85000. I have the discharge summary, and I will upload the itemized bill tomorrow."
+POL-VEH-9999,Vehicle Insurance,100000,"My car windshield cracked on 10 November 2026. Estimated repair cost is Rs. 18000 with repair invoice and photographs attached."

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartClaim AI · Insurance Claims Platform</title>
+  <link rel="stylesheet" href="./styles.css?v=11" />
+</head>
+<body>
+  <!-- SPLIT-SCREEN SAAS AUTH VIEW -->
+  <div id="login-view" class="auth-split">
+    <aside class="auth-hero">
+      <div class="auth-brand">
+        <span class="brand-mark">SC</span>
+        <span>SmartClaim AI</span>
+      </div>
+
+      <div>
+        <h1>Intelligent insurance claim triage, built for modern teams.</h1>
+        <p>
+          Streamline claim intake, verify policy terms and deductibles automatically,
+          and resolve customer payouts with a complete audit trail.
+        </p>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="feature-icon">1</span>
+            <div>
+              <strong>AI-Assisted Intake &amp; Extraction</strong>
+              <span>Reads claim narratives and PDF repair/medical bills into structured records.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">2</span>
+            <div>
+              <strong>Automated Policy &amp; Payout Rules</strong>
+              <span>Validates active coverage windows, duplicates, and net deductible payouts.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">3</span>
+            <div>
+              <strong>Closed-Loop Settlement &amp; Audit</strong>
+              <span>Customers track progress and upload missing docs; adjusters issue PDF notices.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="small" style="color:#94a3b8;">
+        SmartClaim AI · Policyholder &amp; Claims Operations Workspace
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <h2 class="auth-title" id="auth-heading">Customer Portal</h2>
+        <p class="muted" id="auth-subheading" style="margin:0;">
+          Sign in or register as a policyholder to file and track claims.
+        </p>
+
+        <div class="role-switch">
+          <button type="button" id="portal-btn-customer" class="role-pill-btn active" onclick="setAuthPortal('customer')">
+            Customer
+          </button>
+          <button type="button" id="portal-btn-adjuster" class="role-pill-btn" onclick="setAuthPortal('adjuster')">
+            Adjuster / Admin
+          </button>
+        </div>
+
+        <div class="auth-mode-row">
+          <button type="button" id="mode-btn-login" class="auth-mode-btn active" onclick="setAuthMode('login')">
+            Sign In
+          </button>
+          <button type="button" id="mode-btn-register" class="auth-mode-btn" onclick="setAuthMode('register')">
+            Create Account
+          </button>
+        </div>
+
+        <div id="login-error" class="alert-banner alert-error hidden"></div>
+
+        <!-- SIGN IN -->
+        <form id="login-form">
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" placeholder="Enter your username" required />
+
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="Enter your password" required />
+
+          <div class="btn-row">
+            <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;">
+              Sign In as Customer
+            </button>
+          </div>
+        </form>
+
+        <!-- REGISTER -->
+        <form id="register-form" class="hidden">
+          <div class="grid-equal">
+            <div>
+              <label for="reg-fullname">Full Name</label>
+              <input id="reg-fullname" type="text" placeholder="Full name" required />
+            </div>
+            <div>
+              <label for="reg-phone">Phone</label>
+              <input id="reg-phone" type="text" placeholder="+91 98765 00000" required />
+            </div>
+          </div>
+
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="text" placeholder="you@company.com" required />
+
+          <div id="reg-customer-fields">
+            <label for="reg-address">Address</label>
+            <input id="reg-address" type="text" placeholder="City, State" />
+
+            <label for="reg-starter-cat">Starter Policy Plan</label>
+            <select id="reg-starter-cat">
+              <option value="Vehicle Insurance">Vehicle Insurance (Limit Rs. 1,00,000)</option>
+              <option value="Health Insurance">Health Insurance (Limit Rs. 1,50,000)</option>
+            </select>
+          </div>
+
+          <div id="reg-adjuster-fields" class="hidden">
+            <label for="reg-admin-code">Admin Invite Code <span class="muted small">(Demo: ADMIN2026)</span></label>
+            <input id="reg-admin-code" type="text" placeholder="Enter invite code" />
+          </div>
+
+          <div class="grid-equal">
+            <div>
+              <label for="reg-username">Username</label>
+              <input id="reg-username" type="text" placeholder="min 3 chars" required />
+            </div>
+            <div>
+              <label for="reg-password">Password</label>
+              <input id="reg-password" type="password" placeholder="min 4 chars" required />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="register-submit-btn" class="btn btn-primary" style="width:100%;">
+              Register Customer Account
+            </button>
+          </div>
+        </form>
+
+        <details style="margin-top:1.1rem; border-top:1px solid var(--border); padding-top:0.85rem;">
+          <summary class="muted small" style="cursor:pointer;" id="demo-label">
+            Quick Demo Access
+          </summary>
+          <div id="demo-customer-box" class="demo-grid">
+            <button type="button" class="btn btn-sm" onclick="quickLogin('aarav','demo123','customer')">
+              Aarav Sharma · Vehicle Policies
+            </button>
+            <button type="button" class="btn btn-sm" onclick="quickLogin('rohan','demo123','customer')">
+              Rohan Verma · Health Policy
+            </button>
+          </div>
+          <div id="demo-adjuster-box" class="demo-grid hidden">
+            <button type="button" class="btn btn-sm" onclick="quickLogin('adjuster','admin123','adjuster')">
+              Vikram Rao · Senior Claims Adjuster
+            </button>
+          </div>
+        </details>
+      </div>
+    </main>
+  </div>
+
+  <!-- SAAS APP SHELL -->
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <span class="brand-mark">SC</span>
+          <div class="sidebar-brand-text">
+            <strong>SmartClaim AI</strong>
+            <span id="role-badge">Portal</span>
+          </div>
+        </div>
+        <nav id="nav-tabs" class="sidebar-nav"></nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <span id="user-avatar" class="avatar">U</span>
+          <div class="user-chip-info">
+            <strong id="user-greeting">User</strong>
+            <span id="user-role-sub">Active Session</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost-dark" onclick="logout()">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="workspace-topbar">
+        <div class="workspace-heading">
+          <h2 id="page-title">Overview</h2>
+          <p id="page-subtitle">Manage claims and policy coverage.</p>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <!-- CUSTOMER: OVERVIEW & POLICIES -->
+        <section id="tab-cust-overview" class="hidden">
+          <div id="cust-overview-kpis" class="kpi-grid-3"></div>
+          <div class="section-label">Your Active &amp; Historical Policies</div>
+          <div id="cust-policy-cards" class="policy-cards-grid"></div>
+        </section>
+
+        <!-- CUSTOMER: FILE CLAIM -->
+        <section id="tab-file-claim" class="hidden">
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+                <h3 class="card-title" style="margin:0;">Submit Claim Details</h3>
+                <div style="display:flex; gap:0.4rem;">
+                  <button type="button" class="btn btn-sm" onclick="fillCustomerSample('complete')">Sample: Complete</button>
+                  <button type="button" class="btn btn-sm" onclick="fillCustomerSample('incomplete')">Sample: Incomplete</button>
+                </div>
+              </div>
+
+              <form id="submit-claim-form">
+                <label for="cust-policy-select">Policy</label>
+                <select id="cust-policy-select" required></select>
+                <div id="cust-policy-preview" class="policy-box"></div>
+
+                <label for="cust-claim-text">Incident Description</label>
+                <textarea id="cust-claim-text" rows="5" placeholder="Describe incident date, damaged items or medical diagnosis, and estimated cost..."></textarea>
+
+                <div class="grid-equal">
+                  <div>
+                    <label for="cust-doc-file">Invoice / Bill (.pdf, .txt)</label>
+                    <input id="cust-doc-file" type="file" accept=".pdf,.txt" />
+                  </div>
+                  <div>
+                    <label for="cust-photos">Evidence Photos (.jpg, .png)</label>
+                    <input id="cust-photos" type="file" accept=".jpg,.jpeg,.png" multiple />
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="submit" id="submit-claim-btn" class="btn btn-primary" style="flex:1;">
+                    Submit Claim for Triage
+                  </button>
+                  <button type="button" class="btn" onclick="resetClaimForm()">Clear</button>
+                </div>
+              </form>
+            </div>
+
+            <div id="cust-submit-result">
+              <div class="empty-state">
+                <strong>Instant AI Triage Preview</strong>
+                <p class="muted">Your completeness score, policy validation, and estimated payout appear here immediately after submission.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOMER: MY CLAIMS & TRACKER -->
+        <section id="tab-my-claims" class="hidden">
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+                <h3 class="card-title" style="margin:0;">Submitted Claims</h3>
+                <button type="button" class="btn btn-sm" onclick="loadClaims()">Refresh</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Claim ID</th>
+                      <th>Policy</th>
+                      <th>Cost</th>
+                      <th>Docs %</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cust-claims-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="cust-claim-detail">
+              <div class="empty-state">Select a claim to track approval stages, upload missing documents, or download your official notice PDF.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOMER: MY PROFILE -->
+        <section id="tab-my-profile" class="hidden">
+          <div class="grid-equal">
+            <div class="card">
+              <h3 class="card-title">Account &amp; Contact Information</h3>
+              <form id="profile-form">
+                <label for="prof-fullname">Full Name</label>
+                <input id="prof-fullname" type="text" required />
+
+                <label for="prof-email">Email</label>
+                <input id="prof-email" type="text" required />
+
+                <label for="prof-phone">Phone</label>
+                <input id="prof-phone" type="text" />
+
+                <label for="prof-address">Address</label>
+                <input id="prof-address" type="text" />
+
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+              </form>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Claim History Summary</h3>
+              <div id="prof-stats-box"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADJUSTER: OPERATIONS QUEUE -->
+        <section id="tab-adjuster-queue" class="hidden">
+          <div id="adj-kpis" class="kpi-grid"></div>
+
+          <div class="grid-equal" style="margin-bottom:1rem;">
+            <div class="card" style="margin-bottom:0;">
+              <div class="section-label">Claims by Category</div>
+              <div id="adj-category-bars"></div>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="section-label">Reports &amp; CSV Import</div>
+              <div class="btn-row" style="margin-top:0.35rem;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="exportQueueCsv()">
+                  Export CSV
+                </button>
+                <label class="btn btn-sm" style="margin:0;">
+                  Import CSV
+                  <input id="adj-batch-csv" type="file" accept=".csv" class="hidden" onchange="uploadBatchCsv(this)" />
+                </label>
+              </div>
+              <p class="muted small" style="margin:0.55rem 0 0 0;">
+                Export the active claims queue or import a multi-claim CSV feed.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.65rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+                <input id="adj-search" type="search" placeholder="Search Claim ID, customer, or policy..." style="max-width:250px;" oninput="renderAdjusterTable()" />
+                <div id="adj-filter-pills" class="filter-pills"></div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Claim ID</th>
+                      <th>Customer</th>
+                      <th>Net Est.</th>
+                      <th>Docs %</th>
+                      <th>Decision</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adj-claims-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="adj-claim-detail">
+              <div class="empty-state">Select a claim from the queue to inspect AI findings, evidence photos, audit logs, and issue a settlement decision.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADJUSTER: CUSTOMERS DIRECTORY -->
+        <section id="tab-customers" class="hidden">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+              <div>
+                <h3 class="card-title" style="margin:0;">Customer Directory</h3>
+                <p class="muted small" style="margin:0.15rem 0 0 0;">Persistent policyholder profiles and lifetime settlement totals.</p>
+              </div>
+              <button type="button" class="btn btn-sm" onclick="loadCustomers()">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Contact</th>
+                    <th>Address</th>
+                    <th>Claims</th>
+                    <th>Settled</th>
+                    <th>Total Payout</th>
+                    <th>Last Activity</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADJUSTER: POLICIES CRUD -->
+        <section id="tab-policies" class="hidden">
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">Issued Policies</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Policy ID</th>
+                      <th>Holder</th>
+                      <th>Category</th>
+                      <th>Limit / Ded.</th>
+                      <th>Valid To</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="policies-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Issue New Policy</h3>
+              <form id="create-policy-form">
+                <label for="new-pid">Policy ID</label>
+                <input id="new-pid" type="text" placeholder="e.g. POL-VEH-5050" required />
+
+                <label for="new-owner">Assign to Customer</label>
+                <select id="new-owner"></select>
+
+                <label for="new-holder">Policyholder Name</label>
+                <input id="new-holder" type="text" placeholder="Full Name" required />
+
+                <label for="new-cat">Product Line</label>
+                <select id="new-cat">
+                  <option value="Vehicle Insurance">Vehicle Insurance</option>
+                  <option value="Health Insurance">Health Insurance</option>
+                </select>
+
+                <label for="new-plan">Plan Name</label>
+                <input id="new-plan" type="text" placeholder="e.g. Comprehensive Motor Protect" required />
+
+                <div class="grid-equal">
+                  <div>
+                    <label for="new-from">Valid From</label>
+                    <input id="new-from" type="date" value="2026-01-01" required />
+                  </div>
+                  <div>
+                    <label for="new-to">Valid To</label>
+                    <input id="new-to" type="date" value="2027-01-01" required />
+                  </div>
+                </div>
+
+                <div class="grid-equal">
+                  <div>
+                    <label for="new-limit">Coverage Limit (Rs.)</label>
+                    <input id="new-limit" type="number" value="100000" min="10000" step="5000" required />
+                  </div>
+                  <div>
+                    <label for="new-deductible">Deductible (Rs.)</label>
+                    <input id="new-deductible" type="number" value="2000" min="0" step="500" required />
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Issue Policy</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- SHARED: POLICY Q&A -->
+        <section id="tab-policy-qa" class="hidden">
+          <div class="grid-equal">
+            <div class="card">
+              <h3 class="card-title">Policy Clause Assistant</h3>
+              <label for="qa-clause">Policy Wording / Clause</label>
+              <textarea id="qa-clause" rows="5">Accidental damage is covered subject to the policy exclusions. Claims must be reported within 7 days of the incident with a repair estimate and supporting photographs.</textarea>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm" onclick="setQaQuestion('Is accidental damage covered?')">
+                  Is accidental damage covered?
+                </button>
+                <button type="button" class="btn btn-sm" onclick="setQaQuestion('What is the reporting deadline and required documents?')">
+                  Reporting deadline &amp; docs?
+                </button>
+              </div>
+
+              <label for="qa-question">Question</label>
+              <input id="qa-question" type="text" value="Is accidental damage covered?" />
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" onclick="askPolicyQa()">Get Explanation</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Clause-Grounded Explanation</h3>
+              <div id="qa-answer" class="muted">Enter a policy clause and question to verify coverage terms and exclusions.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="global-toast" class="toast hidden"></div>
+
+  <script src="./config.js?v=11"></script>
+  <script src="./app.js?v=11"></script>
+</body>
+</html>
